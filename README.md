@@ -73,7 +73,7 @@ immortalwrt-zte-zx279133-zte_zxslc-sr1010-squashfs-sysupgrade.bin
 
 ## 默认设置
 
-- LAN 地址：<http://192.168.1.1/>，用户名 `root`，默认密码为空
+- LAN 地址：<http://10.0.0.10/>，用户名 `root`，默认密码为空
 - 状态灯：WAN 能上网时为白色，否则为红色；插口旁的五个灯跟随各自端口的连接状态
 
 ## 网络性能
@@ -104,7 +104,7 @@ bootm 0x88000000
 
 - 串口：`115200n8`
 - LAN：`lan1`–`lan4`
-- LAN 地址：<http://192.168.1.1/>（initramfs 镜像）
+- LAN 地址：<http://10.0.0.10/>（initramfs 镜像）
 - WAN：`eth0`
 
 ## 注意事项
