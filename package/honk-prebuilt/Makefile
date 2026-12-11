@@ -10,7 +10,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=honk-prebuilt
 PKG_VERSION:=2026.11.12
-PKG_RELEASE:=4
+PKG_RELEASE:=5
 PKG_LICENSE:=GPL-3.0-only
 PKG_SOURCE:=25-openwrt-honk-2026.11.12-r4-aarch64_cortex-a53.run
 PKG_SOURCE_URL:=https://github.com/xiealon/CloudRunFilesBuilder/releases/download/honk-apk
@@ -50,6 +50,7 @@ define Build/Prepare
 		$(STAGING_DIR_HOST)/bin/apk extract --allow-untrusted \
 			--destination $(PKG_BUILD_DIR)/root "$$$$f" >/dev/null; \
 	done
+	sh ./files/patch-noui.sh $(PKG_BUILD_DIR)/root
 	rm -rf $(PKG_BUILD_DIR)/root/lib/apk
 endef
 
