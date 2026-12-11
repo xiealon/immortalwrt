@@ -131,3 +131,30 @@ initramfs 镜像仅在 RAM 中运行，重启后修改会丢失，不要当作�
 - `dae`：拉不到 Go 模块 → `export GOPROXY=https://goproxy.cn,direct GOSUMDB=off`。
 - `package/install`：`find: The relative path ... is insecure` → WSL 里去掉 Windows 的
   PATH，`export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`。
+
+## 当前固件
+
+| 项 | 值 |
+| --- | --- |
+| 文件名 | `zte-sr1010honk.bin` |
+| 大小 | 37.46 MiB |
+| sha256 | `b0dcd441fbae32698a8080210ba92f9a6b8d2365d0570f4426e8ed42c58a07ce` |
+| 默认 LAN | `10.0.0.10/24` |
+| 代理 | honk（内置，默认不启动） |
+| 主题 | Design |
+
+组件：中兴组网（zte-mesh + launcher）、组播（omcproxy / rtp2httpd / mcfast）、
+多 WAN、SMB 共享、USB 存储、DDNS/UPnP/WOL、honk。
+
+已移除：dae 及其 LuCI、代理分流（FlowProxy）、LXC、fwupdate、ZeroTier、
+WireGuard、Argon/AeroWRT 主题。
+
+刷完启用 honk：
+
+```sh
+uci set honk.config.enabled=1 && uci commit honk
+/etc/init.d/honk enable && /etc/init.d/honk start
+```
+
+内核保持模块方式（不要内建 veth：组网的 ns-run 会检查 `/sys/module/veth`，
+内建后该路径消失，控制器会以 `private-service-network errno=2` 反复重启）。
