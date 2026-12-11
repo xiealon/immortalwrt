@@ -26,3 +26,9 @@ uci -q set network.@globals[0].packet_steering='0'
 uci -q set system.@system[0].sr1010_defaults='1'
 uci -q commit
 exit 0
+
+# Mesh seed: same network name/key as the factory AP default.
+if [ -e /etc/config/zte_mesh ]; then
+	uci -q set zte_mesh.main.wifi_24g_ssid='ZTE'
+	uci -q set zte_mesh.main.wifi_24g_key='12345678'
+fi
