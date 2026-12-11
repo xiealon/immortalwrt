@@ -110,7 +110,7 @@ set ${si}.device='${name}'
 set ${si}.network='lan'
 set ${si}.mode='ap'
 set ${si}.ssid='${defaults?.ssid || "ZTE"}'
-set ${si}.encryption='${defaults?.encryption || "psk2"}'
+set ${si}.encryption='${defaults?.encryption || "sae-mixed"}'
 set ${si}.key='${defaults?.key || "12345678"}'
 set ${si}.disabled='0'
 
