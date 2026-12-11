@@ -15,9 +15,6 @@ PKG_LICENSE:=GPL-3.0-only
 PKG_SOURCE:=25-openwrt-honk-2026.11.12-r4-aarch64_cortex-a53.run
 PKG_SOURCE_URL:=https://github.com/xiealon/CloudRunFilesBuilder/releases/download/honk-apk
 PKG_HASH:=82e91231d33168bdfa099971ea12a3367df172c2378288a315602c5b5558f62c
-HONK_APK:=25.12.6-honk-0.1.0_beta4-aarch64_cortex-a53.apk
-HONK_APK_SHA256:=30f0e44b641e561e4f24fd102ef39fe86640db320fee93f41e69a4a3291b5a8a
-HONK_APK_URL:=https://github.com/xiealon/honk-sr1010/releases/download/openwrt-25.12.6-6.12.112-20261211/$(HONK_APK)
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 
 include $(INCLUDE_DIR)/package.mk
@@ -49,21 +46,10 @@ define Build/Prepare
 	rm -rf $(PKG_BUILD_DIR)
 	mkdir -p $(PKG_BUILD_DIR)/root
 	sh $(DL_DIR)/$(PKG_SOURCE) --noexec --target $(PKG_BUILD_DIR)/payload >/dev/null
-	# LuCI apps and the default configs come from the installer payload ...
 	for f in $(PKG_BUILD_DIR)/payload/*.apk; do \
 		$(STAGING_DIR_HOST)/bin/apk extract --allow-untrusted \
 			--destination $(PKG_BUILD_DIR)/root "$$$$f" >/dev/null; \
 	done
-	# ... then the honk-core built by xiealon/honk-sr1010 overwrites its copy.
-	[ -s $(DL_DIR)/$(HONK_APK) ] || \
-		curl -fL --retry 3 --max-time 600 -o $(DL_DIR)/$(HONK_APK) $(HONK_APK_URL)
-	echo "$(HONK_APK_SHA256)  $(DL_DIR)/$(HONK_APK)" | sha256sum -c -
-	rm -rf $(PKG_BUILD_DIR)/honk-apk
-	mkdir -p $(PKG_BUILD_DIR)/honk-apk
-	$(STAGING_DIR_HOST)/bin/apk extract --allow-untrusted \
-		--destination $(PKG_BUILD_DIR)/honk-apk $(DL_DIR)/$(HONK_APK) >/dev/null
-	cp -a $(PKG_BUILD_DIR)/honk-apk/. $(PKG_BUILD_DIR)/root/
-	rm -rf $(PKG_BUILD_DIR)/honk-apk
 	rm -rf $(PKG_BUILD_DIR)/root/lib/apk
 endef
 
