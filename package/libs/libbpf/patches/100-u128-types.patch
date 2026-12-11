@@ -1,0 +1,11 @@
+--- a/include/linux/types.h
++++ b/include/linux/types.h
+@@ -12,6 +12,8 @@
+ #include <asm/types.h>
+ #include <asm/posix_types.h>
+ 
++typedef unsigned __int128 __u128;
++
+ #define __bitwise__
+ #define __bitwise __bitwise__
+ 

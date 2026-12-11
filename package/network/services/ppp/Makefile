@@ -40,7 +40,7 @@ CONFIGURE_ARGS += \
 	--enable-ipv6cp \
 	--enable-microsoft-extensions \
 	--enable-plugins \
-	--with-atm \
+	--without-atm \
 	--with-static-pcap \
 	--without-openssl \
 	--without-pam \

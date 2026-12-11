@@ -118,3 +118,16 @@ initramfs 镜像仅在 RAM 中运行，重启后修改会丢失，不要当作�
 
 本项目沿用 ImmortalWrt 的 [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html)
 许可证。原始项目及其贡献者的版权归各自所有。
+
+## 构建环境备忘
+
+在 Ubuntu 26.04 + gcc 15 的主机上编译时遇到下面这些报错，对应处理：
+
+- `tools/tar`：`you should not run configure as root` → 加 `FORCE_UNSAFE_CONFIGURE=1`。
+- `linux-atm`：`linux/atmsvc.h: No such file` → 先跑 `scripts/prepare-atm-headers.sh`。
+- `libbpf`：`unknown type name '__u128'` → 仓库已带
+  `package/libs/libbpf/patches/100-u128-types.patch`。
+- `mcfast`：`opt-21-not-found` → 主机装 `llvm-21`。
+- `dae`：拉不到 Go 模块 → `export GOPROXY=https://goproxy.cn,direct GOSUMDB=off`。
+- `package/install`：`find: The relative path ... is insecure` → WSL 里去掉 Windows 的
+  PATH，`export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`。
