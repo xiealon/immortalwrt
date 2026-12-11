@@ -60,6 +60,8 @@ define Package/honk-prebuilt/install
 	$(INSTALL_DIR) $(1)
 	$(CP) $(PKG_BUILD_DIR)/root/. $(1)/
 	chmod 644 $(1)/etc/config/honk
+	$(INSTALL_DIR) $(1)/etc/init.d
+	$(INSTALL_BIN) ./files/honk-state.init $(1)/etc/init.d/honk-state
 	$(INSTALL_DIR) $(1)/usr/share/honk
 	$(LN) ../v2ray/geoip.dat $(1)/usr/share/honk/geoip.dat
 	$(LN) ../v2ray/geosite.dat $(1)/usr/share/honk/geosite.dat
