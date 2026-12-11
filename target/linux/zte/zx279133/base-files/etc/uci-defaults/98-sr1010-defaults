@@ -11,7 +11,7 @@
 uci -q set system.@system[0].timezone='CST-8'
 uci -q set system.@system[0].zonename='Asia/Shanghai'
 uci -q set luci.main.lang='zh_cn'
-uci -q set luci.main.mediaurlbase='/luci-static/design'
+uci -q set luci.main.mediaurlbase='/luci-static/bootstrap'
 
 # Hardware flow offloading. fw4 resolves the bridge ports behind br-lan, checks
 # that the kernel accepts a hardware flowtable on them and otherwise falls back
